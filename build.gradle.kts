@@ -3,7 +3,7 @@ plugins {
     kotlin("jvm") version "2.0.20"
     id("org.jetbrains.compose") version "1.7.3"
     id("org.jetbrains.kotlin.plugin.compose") version "2.0.20"
-    id("org.openjfx.javafxplugin") version "0.0.8"
+    id("org.openjfx.javafxplugin") version "0.1.0"
     id("com.gradleup.shadow") version "8.3.6"
 }
 

@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import com.cookie.gui.notification.NotificationManager
 import com.cookie.gui.notification.Notifier
 import com.cookie.player.SoundEffects
+import java.io.File
 
 object Downloader {
     val downloadingItemRegex = Regex("""Downloading item (\d+) of (\d+)""")
@@ -34,17 +35,6 @@ object Downloader {
     var isDownloading = false
     var downloadQueue: Queue<Download> = LinkedList()
     var currentDownload: Download? = null
-
-    fun getPython(): String {
-        val python = ProcessBuilder("which", Config.pythonProgram)
-            .start()
-            .inputStream
-            .bufferedReader()
-            .readText()
-            .trim()
-
-        return python
-    }
 
     fun addToDownloadQueue (download: Download) {
         downloadQueue.add(download)
@@ -78,8 +68,7 @@ object Downloader {
 
 
             val process = ProcessBuilder(
-                getPython(),
-                "-m", "yt_dlp",
+                "yt-dlp",
 
                 "--extract-audio",
 
@@ -124,15 +113,22 @@ object Downloader {
             download.onError(e)
         }
 
+        deleteAppleDoubleFiles()
+
         isDownloading = false
         downloadQueue.remove()
         download()
     }
 
+    fun deleteAppleDoubleFiles() {
+        File(FileManager.getSongDirectory()).walk()
+            .filter { it.isFile && it.name.startsWith("._") }
+            .forEach { it.delete() }
+    }
+
     fun getPlaylistLength(playlistUrl: String): Int {
         val process = ProcessBuilder(
-            getPython(),
-            "-m", "yt_dlp",
+            "yt-dlp",
             "--flat-playlist",
             "--print", "%(id)s",
             "--skip-download",

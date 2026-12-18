@@ -33,8 +33,7 @@ fun main(args: Array<String>) {
                     chimes-config.json:
                     
                     {
-                        "data": "<folderLocation>",
-                        "python": "<pythonName>"
+                        "data": "<folderLocation>"
                     }
                     """.trimIndent()
                 )
